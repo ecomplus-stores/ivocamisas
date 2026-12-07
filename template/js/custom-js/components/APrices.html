@@ -2,29 +2,7 @@
   class="prices"
   :class="{ 'prices--literal': isLiteral, 'prices--big': isBig }"
 >
-<div
-key="discount"
-v-if="typeof priceWithDiscount === 'number' && priceWithDiscount < price"
-class="prices__discount"
->
-<template v-if="typeof discountLabel === 'string' && discountLabel">
-  <span>
-    {{ formatMoney(priceWithDiscount) }}
-  </span>
-  <small class="prices__discount-label">
-    <br> <strong>5% de desconto</strong> no Pix
-  </small>
-</template>
 
-<template v-else>
-  <small>
-    {{ i19asOf }}
-  </small>
-  <span>
-    {{ formatMoney(priceWithDiscount) }}
-  </span>
-</template>
-</div>
   <span
     v-if="comparePrice"
     class="prices__compare"
@@ -47,6 +25,30 @@ class="prices__discount"
     </small>
     {{ formatMoney(price) }}
   </strong>
+
+  <div
+  key="discount"
+  v-if="typeof priceWithDiscount === 'number' && priceWithDiscount < price"
+  class="prices__discount"
+  >
+  <template v-if="typeof discountLabel === 'string' && discountLabel">
+    <span>
+      {{ formatMoney(priceWithDiscount) }}
+    </span>
+    <small class="prices__discount-label">
+      <br> <strong>5% de desconto</strong> no Pix
+    </small>
+  </template>
+  
+  <template v-else>
+    <small>
+      {{ i19asOf }}
+    </small>
+    <span>
+      {{ formatMoney(priceWithDiscount) }}
+    </span>
+  </template>
+  </div>
 
   <transition-group enter-active-class="animated slideInDown">
     <div
