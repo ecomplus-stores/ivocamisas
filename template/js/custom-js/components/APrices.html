@@ -26,9 +26,11 @@
     {{ formatMoney(price) }}
   </strong>
 
+  <!-- TEMPORARIO (dez/2026): preco Pix oculto ate aprovacao no Google Merchant Center.
+       Para voltar a exibir, remova "false && " do v-if abaixo. -->
   <div
   key="discount"
-  v-if="typeof priceWithDiscount === 'number' && priceWithDiscount < price"
+  v-if="false && typeof priceWithDiscount === 'number' && priceWithDiscount < price"
   class="prices__discount"
   >
   <template v-if="typeof discountLabel === 'string' && discountLabel">
